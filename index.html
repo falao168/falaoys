@@ -1,131 +1,15 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>法老影视官网 · 安卓手机、平板与电视下载</title><meta name="description" content="法老影视官方下载，支持安卓手机、平板、电视与盒子。查看应用截图、安装指南和更新日志。"><link rel="icon" href="assets/logo.svg"><style>*{box-sizing:border-box}
-body{margin:0;background:#06080d;color:#fff;font:16px 'Noto Sans CJK SC',sans-serif;letter-spacing:.1px;--text:#abb3c1}
-main{position:relative;isolation:isolate;overflow:hidden;height:905px;background:#05070b}
-header,.brand,nav,.select,.choice,.row,.dl,.tool,.foot,.shots,.cap,.guide,.version,.head,.icon,.switches{display:flex;align-items:center}
-svg{flex:none;display:block}
-header{width:87%;position:absolute;left:6.5%;top:0;height:112px;z-index:8;justify-content:space-between}
-nav{gap:40px;color:#e4e6ed;font-size:16px;font-weight:500;text-shadow:0 2px 10px #000}
-nav .row{gap:7px}
-.brand{font-weight:900;font-size:28px;letter-spacing:1px;gap:10px}
-.symbol{width:51px;height:51px}
-.hamb{display:none}
-.stage{position:absolute;inset:0;overflow:hidden;z-index:-4;perspective:1470px;perspective-origin:53% 45%;background:radial-gradient(ellipse at 58% 51%,#162e46,#03050a 72%)}
-.wall{display:flex;gap:20px;position:absolute;top:48%;left:76%;transform:translate(-50%,-50%) rotateY(-24deg) rotateX(7deg) rotateZ(11deg);transform-style:preserve-3d}
-.column{display:flex;flex-direction:column;gap:20px;flex-shrink:0}
-.column:nth-child(odd){transform:translateY(130px)}
-.column:nth-child(even){transform:translateY(-43px)}
-.column img{display:block;width:237px;height:353px;object-fit:cover;border-radius:15px;box-shadow:0 0 0 1px #ffffff30,0 16px 27px #0009}
-.veil{position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,#06080d 0%,#06080dfa 19%,#06080df4 28%,#06080de3 36%,#06080d82 45%,transparent 63%),linear-gradient(180deg,#06080dfa 0%,#06080d8c 12%,transparent 27%,transparent 69%,#06080dc4 89%,#06080d 100%)}
-.veil:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 32% 48% at 12% 50%,#153c7a33,transparent),linear-gradient(0deg,#06080d,transparent 10%)}
-.content{position:absolute;top:203px;left:7%;width:610px}
-.version{gap:10px;color:#b5c5e2;font-size:15px;letter-spacing:1.2px}
-.spot{display:block;width:8px;height:8px;background:#48c8ff;border-radius:100%;box-shadow:0 0 14px #53caff}
-.version em{font:600 14px Arial;letter-spacing:2px}
-.version i,.foot i{width:1px;background:#8e9aad61;height:14px;margin:0 5px}
-.content h1{font-family:'Noto Sans CJK SC';line-height:1.18;font-size:96px;letter-spacing:-4px;font-weight:900;margin:23px 0 46px -5px}
-.content h1 span{background:linear-gradient(106deg,#effbff 2%,#93dbff 36%,#7797ff 88%);-webkit-background-clip:text;color:transparent}
-.select{padding:5px;gap:4px;background:#ffffff09;border:1px solid #ffffff27;box-shadow:inset 0 1px #ffffff0a;border-radius:16px;width:max-content;backdrop-filter:blur(20px)}
-.choice{gap:10px;font-size:18px;min-width:140px;height:53px;justify-content:center;font-weight:500;color:#a9b3c8;white-space:nowrap}
-.choice.selected{border-radius:12px;background:#f9fbff;color:#0c1221;font-weight:700}
-.content p{font-size:18px;color:#c0cadb;line-height:1.75;margin:23px 0 32px;letter-spacing:.2px}
-.row{gap:18px}
-.dl{height:70px;justify-content:center;background:linear-gradient(110deg,#056efe,#3256ee);color:white;border-radius:15px;font-size:21px;font-weight:650;gap:14px;box-shadow:0 14px 42px #0955e231,inset 0 1px #ffffff47;width:266px}
-.guide{gap:8px;justify-content:center;height:70px;width:154px;font-size:17px;color:#ecf0f8;border-radius:15px;border:1px solid #ffffff30;background:#101522b0}
-.foot{font:15px Arial,sans-serif;color:#97a3b9;gap:13px;margin-top:23px}
-.foot b{font-weight:500;color:#c6d1e6}
-.under{padding:0 7% 62px;position:relative;margin-top:-9px}
-.head{justify-content:space-between;height:83px}
-.head span{display:flex;align-items:baseline;gap:19px}
-.head b{font-size:28px;letter-spacing:1px}
-.head small{font-size:15px;color:var(--text)}
-.switches{gap:13px}
-.icon{height:40px;width:40px;border-radius:50%;border:1px solid #ffffff30;justify-content:center}
-.shots{gap:22px;margin-top:14px}
-.shot{flex:1;position:relative;isolation:isolate;height:246px;overflow:hidden;border-radius:21px;border:1px solid #ffffff1a;background:linear-gradient(125deg,#1d3048,#899db5)}
-.shot:nth-child(2){background:linear-gradient(135deg,#241520,#a3483f)}
-.shot:nth-child(3){background:linear-gradient(140deg,#243043,#415aa6)}
-.shot img{position:absolute;width:76%;top:11%;right:-2%;border-radius:13px;border:6px solid #0c0e13;outline:1px solid #89939f;transform:rotate(-8deg);box-shadow:0 10px 43px #0008}
-.phone .shot img{width:59%;right:9%;top:16%}
-.shot:after{content:'';position:absolute;inset:0;background:linear-gradient(26deg,#030711 1%,#080a13af 22%,transparent 60%)}
-.cap{position:absolute;bottom:22px;left:25px;right:22px;font-size:20px;justify-content:space-between;font-weight:600;z-index:1;text-shadow:0 2px 12px #000}
-.phone .shot:nth-child(2) img{top:9%;transform:rotate(7deg)}
-.pad .shot:nth-child(3) img{width:48%;right:13%}
-.mobile-only{display:none}
-
-.pad .content h1 span{background-image:linear-gradient(110deg,#f5fff8,#67eadc 70%,#69cacf)}
-.tv .content h1 span{background-image:linear-gradient(110deg,#fff6e2,#ffbb83 50%,#fb806f)}
-.pad .dl{background:linear-gradient(110deg,#008a9d,#1271cc)}
-.tv .dl{background:linear-gradient(110deg,#eb592a,#d42e4d)}
-.pad .spot{background:#5cf7c7}
-.tv .spot{background:#ff8a53}
-.veil:after{bottom:-2px}
-.shot svg{filter:drop-shadow(0 0 4px #08162e)}
-.shot:after{background:linear-gradient(16deg,#030711 0%,#080a13b8 26%,transparent 60%)}
- @media(max-width:650px){main{height:805px}
-header{left:6%;width:88%;height:73px}
-.brand{font-size:21px;gap:6px}
-.symbol{width:39px;height:39px}
-nav{display:none}
-.hamb{display:flex;width:40px;height:40px;border-radius:50%;background:#080b1480;backdrop-filter:blur(14px);justify-content:center;align-items:center;border:1px solid #ffffff32}
-.stage{bottom:auto;height:464px;perspective:1220px}
-.wall{gap:10px;top:43%;left:52%;transform:translate(-50%,-50%) rotateY(-14deg) rotateX(4deg) rotateZ(12deg)}
-.column{gap:10px}
-.column img{width:123px;height:182px;border-radius:9px}
-.column:nth-child(odd){transform:translateY(29px)}
-.column:nth-child(even){transform:translateY(-42px)}
-.veil{background:linear-gradient(180deg,#03070ef0,transparent 17%,transparent 28%,#06080d8c 40%,#06080d 56%),linear-gradient(90deg,#05080f5e,transparent 30%)}
-.veil:after{background:radial-gradient(ellipse 68% 35% at 40% 56%,#17439530,transparent)}
-.content{top:342px;left:0;width:100%;text-align:center}
-.version{font-size:12px;letter-spacing:1px;justify-content:center;gap:6px}
-.version em{font-size:10px}
-.spot{height:6px;width:6px}
-.version i{height:11px}
-.content h1{font-size:44px;margin:13px auto 28px;letter-spacing:-2px;line-height:1.35;white-space:nowrap}
-.content h1 br{display:none}
-.select{width:89%;margin:auto;gap:0;padding:4px;border-radius:14px}
-.choice{flex:1;min-width:0;height:44px;font-size:15px;gap:6px}
-.choice svg{width:18px}
-.choice.selected{border-radius:10px}
-.content p{font-size:15px;margin:18px auto 22px;width:91%;line-height:1.6;min-height:24px}
-.row{width:89%;margin:auto;gap:11px}
-.dl{height:59px;flex:1;font-size:18px;gap:9px;border-radius:14px}
-.dl svg{width:21px}
-.guide{height:59px;width:113px;font-size:15px;gap:5px}
-.guide svg{width:15px}
-.foot{justify-content:center;font-size:13px;margin-top:19px;gap:9px}
-.under{padding:0 5.5% 35px;margin-top:-59px;overflow:hidden}
-.head{height:49px}
-.head b{font-size:21px}
-.head small{display:none}
-.icon{width:29px;height:29px}
-.icon svg{width:15px}
-.switches{gap:8px}
-.shots{gap:12px;width:max-content}
-.shot{flex:none;width:288px;height:178px;border-radius:16px}
-.cap{font-size:17px;left:17px;bottom:16px}
-.cap svg{width:18px}
-}
-
-
-html{scroll-behavior:smooth;color-scheme:dark}body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;--accent:#80beff}body.tv{--accent:#ff996c}body.pad{--accent:#60e4d9}
-button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{background:none;padding:0;border:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:hover,a:hover,summary:hover{color:var(--accent)}.brand:hover,.dl:hover{color:white}nav a:first-child{font-weight:700;color:white}.content h1{font-family:inherit}.content h1 span{background-clip:text;-webkit-background-clip:text}.stage{inset:-15px;transition:transform .8s ease-out}.wall{animation:appear .9s ease-out}.column{animation:float 24s ease-in-out infinite alternate}.column:nth-child(even){animation-direction:alternate-reverse;animation-duration:30s}.column:nth-child(3n){animation-duration:19s}.content{animation:rise .8s ease-out}.choice,.dl,.guide,.shot img,.icon{transition:all .3s}.dl{position:relative;overflow:hidden}.dl:after{content:'';position:absolute;inset:0;transform:translateX(-120%) skewX(-25deg);background:linear-gradient(90deg,transparent,#fff4,transparent);transition:transform .65s}.dl:hover:after{transform:translateX(120%) skewX(-25deg)}.dl:hover,.guide:hover{transform:translateY(-3px)}.icon{font:26px Arial;line-height:1}.icon:hover,.guide:hover{border-color:var(--accent)}.shots{width:100%;align-items:stretch}.shot:hover img{scale:1.06}.shot:hover{color:#fff;border-color:var(--accent)}.shot{min-width:0}.cap span{font-size:24px}.head small{letter-spacing:.3px}
-@keyframes appear{from{opacity:0;scale:.94}to{opacity:1;scale:1}}@keyframes float{from{translate:0 -5%}to{translate:0 5%}}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.more{padding:0 7%}.more section,footer{border-top:1px solid #ffffff1c;padding:60px 0}.eyebrow{color:var(--accent);font:600 12px Arial;letter-spacing:2px}h2{font-size:clamp(26px,3vw,40px);margin:12px 0 30px;letter-spacing:-1px}h2 span{font:500 16px Arial;letter-spacing:0;color:var(--accent);margin-left:10px}.steps,.notes{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}.notes{grid-template-columns:1fr 1fr}.more article{border:1px solid #ffffff12;background:linear-gradient(135deg,#111824,#0c1018);padding:28px;border-radius:18px}.steps small{color:var(--accent);font:600 15px Arial;display:block;margin-bottom:18px}.more b{font-size:20px}.more p{color:#acb8ca;line-height:1.85;margin:10px 0 0}.download-list,.fallback{display:flex;gap:24px;flex-wrap:wrap;margin:25px 0;color:var(--accent)}.fallback{padding:0 7% 60px}.download-list a:hover{text-decoration:underline}details{border-bottom:1px solid #ffffff16;padding:21px 0}summary{cursor:pointer;list-style:none;font-size:18px;font-weight:600;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary:after{content:'+';color:var(--accent);font-size:22px}details[open] summary:after{content:'−'}.hash{border:0;padding:0}.hash summary{font-weight:400;color:var(--text);font-size:14px;justify-content:flex-start;align-items:center}code{overflow-wrap:anywhere;color:#d4e0f1}footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:var(--text);font-size:14px;padding:28px 0 40px}footer .brand{font-size:18px;color:white}footer a:last-child{margin-left:auto}
-dialog{background:#06080df5;border:none;color:white;max-width:none;max-height:none;width:100%;height:100%;padding:20px;position:fixed;inset:0;margin:0}dialog:not([open]){display:none}dialog[open]{display:flex;align-items:center;justify-content:center;gap:2vw;z-index:100}dialog::backdrop{background:#000}figure{margin:0;text-align:center}figure img{max-width:80vw;max-height:80vh;object-fit:contain;border-radius:12px}figcaption{margin-top:14px;color:var(--text)}dialog .close{position:absolute;right:20px;top:18px}dialog button{background:#101827b0;flex:none}
-@media(min-width:651px) and (max-width:1150px){header{height:86px;width:90%;left:5%}.content{left:5%;top:145px;width:550px}.brand{font-size:22px;gap:6px}nav{font-size:14px;gap:20px}.content h1{font-size:74px}.wall{left:95%}.veil{background:linear-gradient(90deg,#06080d 1%,#06080de8 35%,#06080d55 76%),linear-gradient(0deg,#06080d,transparent 28%,transparent 75%,#06080dfa)}.choice{min-width:124px;font-size:16px}.content p{font-size:16px}.dl{width:230px}.guide{width:142px}main{height:765px}.shot{height:20vw}.cap{left:13px;right:13px;bottom:14px;font-size:16px}.shots{gap:12px}.steps{gap:10px}.more article{padding:18px}.more b{font-size:17px}.more p{font-size:15px}.under,.more{padding-inline:5%}}
-@media(max-width:650px){.stage{inset:-4px -8px auto}.content h1{font-size:clamp(32px,10.25vw,49px);letter-spacing:-1.5px}.content p{min-height:48px;margin-bottom:11px}.shots{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}.shots::-webkit-scrollbar{display:none}.shot{scroll-snap-align:start;width:min(76vw,330px)}.more{padding-inline:5.5%}.more section{padding:38px 0}.steps,.notes{grid-template-columns:1fr;gap:12px}.more article{padding:18px}.steps small{display:inline;margin-right:14px}.more b,summary{font-size:17px}.more p{font-size:14px}.download-list{gap:12px;font-size:14px;justify-content:space-between}.head .icon{height:35px;width:35px}footer{gap:10px;font-size:12px}footer .brand{font-size:16px;gap:4px}.hamb{color:white}nav.open{display:flex;position:absolute;right:0;top:66px;width:184px;gap:0;align-items:stretch;flex-direction:column;padding:8px;border:1px solid #ffffff24;background:#0b1223ef;backdrop-filter:blur(18px);border-radius:15px;box-shadow:0 12px 44px #0009}nav a{padding:13px}figure img{max-width:94vw;max-height:72vh}dialog .next,dialog .prev{position:absolute;bottom:5vh;width:44px;height:44px}dialog .next{right:28vw}dialog .prev{left:28vw}dialog .close{width:42px;height:42px}.choice{font-size:clamp(13px,3.8vw,16px)}.under{margin-top:-44px}.foot{font-size:clamp(11px,3vw,13px);gap:6px}}
-@media(max-width:376px){.guide{width:92px;font-size:14px}.dl{font-size:15px;gap:5px}.choice{gap:4px}.content p{font-size:14px}.row{gap:8px}.foot i{margin:0 2px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
-
-@media(max-width:650px){.column:first-child,.column:last-child{visibility:hidden}}</style><script defer src="assets/site.js"></script><body class="phone"><main id="top"><header><a class="brand" href="#top"><svg class="symbol" viewBox="0 0 56 56"><defs><linearGradient id="l1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70faff"/><stop offset=".8" stop-color="#008dff"/></linearGradient><linearGradient id="l2"><stop stop-color="#539bff"/><stop offset="1" stop-color="#8255fd"/></linearGradient></defs><path fill="url(#l1)" d="M4 48 16 10Q17 6 22 6H50L43 17H25L16 48Z"/><path fill="url(#l2)" d="M23 45 30 21 50 29Q53 31 49 33Z"/></svg>法老影视</a><nav id="nav"><a href="#top">应用下载</a><a href="#guide">安装指南</a><a href="#updates">更新日志</a><a href="#faq">常见问题 ↗</a></nav><button class="hamb" aria-controls="nav" aria-expanded="false" aria-label="菜单"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8H22M2 16H22"/></svg></button></header><div class="stage" aria-hidden="true"><div class="wall"></div></div><div class="veil"></div><div class="content"><div class="version"><span class="spot"></span><em>FALAO</em><i></i>电影 · 剧集 · 动漫</div><h1>好戏，<br><span>随时开场。</span></h1><div class="select"><button class="choice selected"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2ZM10 18h4"/></svg>手机版</button><button class="choice "><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM10 17h4"/></svg>平板版</button><button class="choice "><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM8 21h8"/></svg>电视版</button></div><p>通勤时离线追剧，回到家一键投上大屏。</p><div class="row"><a class="dl" href="downloads/falao-phone-2.5.2.apk" download><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2V15M6 9L12 15 18 9M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg>下载手机版 APK</a><a href="#guide" class="guide">安装指南<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5L16 12 9 19"/></svg></a></div><div class="foot"><b>v2.5.2</b><i></i>11.08 MB<i></i>Android 8.0 及以上</div></div></main><noscript><div class="fallback"><a download href="downloads/falao-phone-2.5.2.apk">手机版 APK ↓</a><a download href="downloads/falao-pad-2.5.1.apk">平板版 APK ↓</a><a download href="downloads/falao-tv-2.5.0.apk">电视版 APK ↓</a></div></noscript>
-<section class="under" id="preview"><div class="head"><span><b id="galleryTitle">手机版实览</b><small id="device"></small></span><div class="switches"><button class="icon prev" aria-label="上一张">‹</button><button class="icon next" aria-label="下一张">›</button></div></div><div class="shots"></div></section>
-<div class="more"><section id="guide"><div class="eyebrow">01　/　GET STARTED</div><h2>安装指南</h2><div class="steps" id="steps"></div><div class="download-list"><a download href="downloads/falao-phone-2.5.2.apk">手机版 APK ↓</a><a download href="downloads/falao-pad-2.5.1.apk">平板版 APK ↓</a><a download href="downloads/falao-tv-2.5.0.apk">电视版 APK ↓</a></div><details class="hash"><summary>查看安装包 SHA-256 校验值</summary><div id="hashes"></div></details></section>
-<section id="updates"><div class="eyebrow">02　/　RELEASE NOTES</div><h2>更新日志</h2><div class="notes"><article><b>AI 极清与智能加速</b><p>在线和本地缓存均支持低清画面增强。兼容设备自动比较 AI 加速器与 GPU 的速度，负载过高时回退。</p></article><article><b>长集名也能看清</b><p>日期和版本名分行显示，选集随屏幕宽度调整。平板支持侧栏选集，电视可用方向键切换。</p></article></div></section>
-<section id="faq"><div class="eyebrow">03　/　FAQ</div><h2>常见问题</h2>
-<details><summary>三个版本怎么选？</summary><p>手机选手机版，大屏触控设备选平板版，使用遥控器的安卓电视、盒子及投影仪选电视版。均需 Android 8.0 或更高版本。iPhone 和 iPad 使用其他系统，请勿下载 APK。</p></details>
-<details><summary>更新时要先卸载吗？</summary><p>同一版本类型、相同签名的旧版可以直接覆盖安装。三个版本分别保存数据，换端前建议先在设置里备份观看记录。</p></details>
-<details><summary>点了下载没有反应怎么办？</summary><p>请用系统浏览器打开本站，查看下载列表并确认存储空间充足。在微信等应用内可点击右上角菜单，选择在浏览器打开。</p></details>
-<details><summary>为什么播放时仍显示 480P？</summary><p>数字表示实际片源分辨率。点播放器中的清晰度，可查看增强状态并对比原画。AI 处理适用于兼容的 576P 及以下普通 SDR 片源，效果取决于设备和片源。</p></details>
-<details><summary>怎么把手机上的视频投到电视？</summary><p>让手机和电视连接到同一局域网，打开电视版的投屏接收页面。在手机播放器选择投屏，按提示扫描电视上的配对码并在电视上确认。</p></details></section>
-<footer><a class="brand" href="#top"><img width="33" alt="" src="assets/logo.svg">法老影视</a><span>Android · 三端下载</span><a href="#top">返回顶部 ↑</a></footer></div>
-<dialog id="viewer" aria-label="应用截图预览"><button class="close icon" aria-label="关闭预览">×</button><button class="icon prev" aria-label="上一张">‹</button><figure><img alt=""><figcaption></figcaption></figure><button class="icon next" aria-label="下一张">›</button></dialog></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d15"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="法老影视">
+<meta name="referrer" content="no-referrer"><meta name="description" content="法老影视 · 浏览电影、电视剧、动漫和综艺，收藏喜欢的作品，继续上次观看。">
+<title>法老影视 · 在线影院</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon180.png"><link rel="icon" href="assets/logo.svg">
+<script>function displayMode(){document.documentElement.classList.toggle('installed',navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches)}displayMode();window.addEventListener('pageshow',displayMode);matchMedia('(display-mode: standalone)').addEventListener?.('change',displayMode)</script>
+<link rel="stylesheet" href="cinema.css"><script defer src="cinema.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#home"><img src="assets/logo.svg" alt="">法老影视</a><nav id="desktop"></nav><a class="app" href="download.html"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 App</a></div></header>
+<main id="view"></main><nav id="dock"></nav><div id="notice" role="status" hidden></div><div id="transfer" hidden><span></span><button id="cancel">取消</button></div>
+<noscript>请开启 JavaScript 以使用在线影院。</noscript>
+</body></html>
