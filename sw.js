@@ -1,7 +1,7 @@
-const ROOT=new URL('./',self.location.href), SHELL='falao-shell-'+ROOT.pathname+'-gold1',MEDIA='falao-videos-'+ROOT.pathname;
-const entries=['./','index.html','cinema.css','cinema.js','gold.css','assets/logo.svg','icon180.png','icon192.png','icon512.png','manifest.webmanifest','hls.min.js'];
+const ROOT=new URL('./',self.location.href), SHELL='falao-shell-'+ROOT.pathname+'-gold2',MEDIA='falao-videos-'+ROOT.pathname;
+const entries=['./','index.html','assets/logo.svg','icon180.png','icon192.png','icon512.png','manifest.webmanifest','hls.min.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(SHELL);await c.addAll(entries.map(p=>new Request(new URL(p,ROOT),{cache:'reload'})));await self.skipWaiting()})()));
-self.addEventListener('activate',event=>event.waitUntil(Promise.all([self.clients.claim(),caches.delete('falao-shell-'+ROOT.pathname+'-1')])));
+self.addEventListener('activate',event=>event.waitUntil(Promise.all([self.clients.claim(),caches.delete('falao-shell-'+ROOT.pathname+'-1'),caches.delete('falao-shell-'+ROOT.pathname+'-gold1')])));
 async function local(request){
  const cache=await caches.open(MEDIA),r=await cache.match(request.url);
  if(!r)return new Response('Not cached',{status:404});
@@ -21,6 +21,6 @@ self.addEventListener('fetch',event=>{
  event.respondWith((async()=>{
    const c=await caches.open(SHELL),cached=await c.match(u.origin+u.pathname);
    if(cached && (r.mode!=='navigate'||!self.navigator.onLine))return cached;
-   try {const res=await fetch(r);if(res.ok)return res;return cached||res}catch{return cached||Response.error()}
+   try {const res=await fetch(r,{cache:'no-cache'});if(res.ok){if(r.mode==='navigate'){await c.put(u.origin+u.pathname,res.clone()).catch(()=>{});}return res;}return cached||res}catch{return cached||Response.error()}
  })());
 });
