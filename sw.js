@@ -1,7 +1,7 @@
-const ROOT=new URL('./',self.location.href), SHELL='falao-shell-'+ROOT.pathname+'-1',MEDIA='falao-videos-'+ROOT.pathname;
-const entries=['./','index.html','cinema.css','cinema.js','assets/logo.svg','icon180.png','icon192.png','icon512.png','manifest.webmanifest','hls.min.js'];
+const ROOT=new URL('./',self.location.href), SHELL='falao-shell-'+ROOT.pathname+'-gold1',MEDIA='falao-videos-'+ROOT.pathname;
+const entries=['./','index.html','cinema.css','cinema.js','gold.css','assets/logo.svg','icon180.png','icon192.png','icon512.png','manifest.webmanifest','hls.min.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(SHELL);await c.addAll(entries.map(p=>new Request(new URL(p,ROOT),{cache:'reload'})));await self.skipWaiting()})()));
-self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
+self.addEventListener('activate',event=>event.waitUntil(Promise.all([self.clients.claim(),caches.delete('falao-shell-'+ROOT.pathname+'-1')])));
 async function local(request){
  const cache=await caches.open(MEDIA),r=await cache.match(request.url);
  if(!r)return new Response('Not cached',{status:404});

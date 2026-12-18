@@ -37,14 +37,48 @@ async function request(params){
 function newest(a,key='id'){const seen=new Set();return a.filter(x=>!seen.has(x[key])&&seen.add(x[key]))}
 function url(m){return `#watch/${m.id}`}
 function meta(m){return [m.year,m.area,m.kind].filter(Boolean).map(esc).join(' · ')}
-function card(m,history=false){return `<a class="card" href="${url(m)}"><div class="cover"><span>${esc(m.name)}</span>${m.pic?`<img loading="lazy" alt="" src="${esc(safe(m.pic))}">`:''}${m.note?`<em>${esc(m.note)}</em>`:''}</div><b>${esc(m.name)}</b><small>${history?esc(m.label)+' · '+(m.done?'已看完':time(m.pos)):meta(m)}</small></a>`}
+function card(m,history=false){return `<a class="card" href="${url(m)}"><div class="cover"><span>${esc(m.name)}</span>${localPic(m)?`<img loading="lazy" alt="" src="${esc(localPic(m))}">`:''}${m.note?`<em>${esc(m.note)}</em>`:''}</div><b>${esc(m.name)}</b><small>${history?esc(m.label)+' · '+(m.done?'已看完':time(m.pos)):meta(m)}</small></a>`}
 function grid(a,empty='还没有影片'){return a.length?`<div class="grid">${a.map(m=>card(m)).join('')}</div>`:`<div class="empty">${empty}</div>`}
 function heading(s,right=''){return `<div class="heading"><h2>${esc(s)}</h2>${right}</div>`}
 const btn=(k,s,v='')=>`<button class="soft" data-x="${k}" data-v="${esc(v)}">${s}</button>`;
 function blank(msg){return `<div class="empty">${esc(msg)}${btn('retry','重新加载')}</div>`}
 function favorite(m){return `<button class="soft ${saved.some(v=>v.id===m.id)?'on':''}" data-x="save" data-v="${m.id}">${icon('saved')}${saved.some(v=>v.id===m.id)?'已收藏':'收藏'}</button>`}
+const wide=matchMedia('(min-width:851px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const featureData=[
+ ['1498484','沙丘2','hero9','dune','DUNE : PART TWO','2024','科幻 · 冒险','2 小时 46 分钟','在厄拉科斯的漫天黄沙中，保罗与契妮并肩作战。','一边是爱人的命运，一边是整个宇宙的未来。'],
+ ['1415781','星际穿越','star','star','INTERSTELLAR','2014','科幻 · 冒险','2 小时 49 分钟','当家园日渐荒芜，库珀踏上一场穿越虫洞的远行。','他要找到人类的明天，也要兑现给女儿的承诺。'],
+ ['1535491','F1：狂飙飞车','f1','f1','F1 THE MOVIE','2025','运动 · 剧情','2 小时 35 分钟','一位老将重返赛道，和年轻队友一起面对最后的机会。','当引擎再次轰鸣，胜负就在毫秒之间。'],
+ ['1531691','荒野机器人','robot','robot','THE WILD ROBOT','2024','动画 · 冒险','1 小时 42 分钟','一台机器人流落荒岛，意外成了一只小雁的妈妈。','在迁徙季到来之前，她得教会它飞翔。'],
+ ['86569','银翼杀手 2049','blade','blade','BLADE RUNNER 2049','2017','科幻 · 悬疑','2 小时 44 分钟','洛杉矶的霓虹雨夜里，警官 K 发现了一个被深埋的秘密。','一段模糊的记忆，指引他寻找失踪多年的银翼杀手。'],
+ ['1450035','奥本海默','op','op','','2023','传记 · 历史'],['1435420','爱乐之城','lala','lala','','2016','爱情 · 歌舞'],['65425','新蝙蝠侠','bat','bat','','2022','动作 · 犯罪'],['89424','布达佩斯大饭店','hotel','hotel','','2014','喜剧 · 冒险'],['82515','千与千寻','wave','wave','','2001','动画 · 奇幻'],['1419638','蜘蛛侠：纵横宇宙','spider','spider','','2023','动画 · 动作'],['1414487','壮志凌云2：独行侠','top','top','','2022','动作 · 冒险']
+];
+const picks=featureData.map(([id,name,art,poster,en,year,genre,duration,first,second])=>({id,name,art,poster,en,year,genre,duration,first,second,kind:'电影',pic:'posters/'+poster+'.webp'}));
+const artById=new Map(picks.map(m=>[m.id,m]));
+const localPic=m=>artById.get(m.id)?.pic||safe(m.pic);
+const pcNav=['推荐','电影','电视剧','综艺','动漫','纪录片'];
+let slide=0,rotation=0,paused=false;
+const desktop=$('#desktop');
+const topNav=`<div class="genres">${pcNav.map((v,i)=>`<a href="${i?'#channel/'+encodeURIComponent(v):'#home'}">${i?v:'首页'}</a>`).join('')}</div><form id="topSearch">${icon('search')}<input type="search" placeholder="搜索电影、剧集、动漫" aria-label="搜索影片" maxlength="60" required><kbd>/</kbd></form><div class="shortcuts">${['history','saved','offline'].map(k=>`<a href="#${k}" title="${pages[k]}" aria-label="${pages[k]}">${icon(k)}</a>`).join('')}</div>`;
+function setupNav(){desktop.innerHTML=wide.matches?topNav:nav}
+setupNav();
+function feature(){const m=picks[slide];return `<div class="panorama scene${slide}"><img src="art/${m.art}.webp" fetchpriority="high" alt=""></div><article><div class="stamp">今日精选 <small>EDITOR’S PICK</small></div><h1 class="${m.name.length>4?'long':''}">${slide?esc(m.name):'沙丘<span>2</span>'}</h1><div class="en">${m.en}</div><div class="facts">${m.year}<i></i>${m.genre}<i></i>${m.duration}</div><p>${m.first}<br>${m.second}</p><div class="actions"><a class="primary" href="${url(m)}">${icon('play')}立即播放</a>${favorite(m)}</div></article><div class="pager"><strong>0${slide+1}</strong><span style="--at:${(slide+1)*20}%"></span>05<button data-x="prevSlide" aria-label="上一部">‹</button><button data-x="nextSlide" aria-label="下一部">›</button><button data-x="pauseSlide" aria-label="${paused?'继续轮播':'暂停轮播'}">${paused?'▶':'Ⅱ'}</button></div>`}
+function advance(n){const panel=$('.marquee');if(!panel)return;slide=(slide+n+5)%5;const x=panel.contains(document.activeElement)?document.activeElement.dataset.x:null;panel.innerHTML=feature();if(x)panel.querySelector(`[data-x="${x}"]`)?.focus({preventScroll:true})}
+function startSlides(){clearInterval(rotation);if(!paused&&!reduced.matches)rotation=setInterval(()=>{const el=$('.marquee');if(el&&!document.hidden&&scrollY<150&&!el.matches(':hover,:focus-within'))advance(1)},9500)}
+function rowCard(m,continuing){const a=artById.get(m.id),pic=a?`art/${a.art}.webp`:safe(m.pic);const progress=m.duration?Math.max(0,Math.min(100,100*m.pos/m.duration)):0;
+ return `<a class="card" href="${url(m)}"><div class="landscape"><img src="${esc(pic)}" alt="">${continuing?`<div class="elapsed">${icon('play')} ${esc(m.label)} · ${time(m.pos)}</div><i style="--at:${progress}%"></i>`:''}</div><b>${esc(m.name)}</b>${continuing?'':`<small>${esc(m.genre)}</small>`}</a>`}
+function goldHome(cards,busy,error){
+ const recent=newest(records).filter(m=>!m.done).slice(0,4),has=recent.length>0;
+ const hero=tab==='推荐';document.body.classList.toggle('immersive',hero);
+ const videosRow=hero?`<div class="marquee"></div>${heading(has?'继续观看':'精选推荐',has?'<a href="#history">观看历史　›</a>':'<a href="#channel/电影">更多电影　›</a>')}<div class="landrow">${(has?recent:picks.slice(1,5)).map(m=>rowCard(m,has)).join('')}</div>${heading('热门电影','<a href="#channel/电影">全部电影　›</a>')}<div class="grid">${picks.slice(5).map(m=>card(m)).join('')}</div>`:'';
+ const visible=tab==='电影'?newest([...cards,...picks]):cards;
+ const banner=$('.marquee');
+ const rest=heading(hero?'最近更新':tab,btn('retry','刷新'))+(visible.length?grid(visible):busy?'<div class="loading"></div>':blank(error?'暂时无法加载，请检查网络或查看离线影片':'本批暂无匹配内容，可继续加载'))+(error&&visible.length?'<p class="info">片库更新失败，正在显示本机已有的内容。</p>':'')+`<button class="more" data-x="more" ${busy?'disabled':''}>${busy?'加载中…':'加载更多'}</button>`;
+ if(hero&&banner&&$('#latest')){$('#latest').innerHTML=rest;return}
+ view.innerHTML=videosRow+`<div id="latest">${rest}</div>`;if(hero){advance(0);startSlides()}
+}
 function drawHome(busy=false,error=false){
- const cards=tab==='推荐'?list:list.filter(x=>x.kind===tab),m=cards[portraitIndex%Math.max(cards.length,1)];
+  const cards=tab==='推荐'?list:list.filter(x=>x.kind===tab),m=cards[portraitIndex%Math.max(cards.length,1)];
+  if(wide.matches)return goldHome(cards,busy,error);
  const chips=`<div class="chips">${channels.map(c=>`<button class="${tab===c?'on':''}" data-x="tab" data-v="${c}">${c}</button>`).join('')}</div>`;
  const hero=m?`<section class="hero"><img class="blur" src="${esc(m.pic)}" alt=""><img class="still" src="${esc(m.pic)}" alt=""><article><div class="kicker">FALAO　/　今日精选</div><h1>${esc(m.name)}</h1><p class="meta">${meta(m)}　${esc(m.note)}</p><p class="desc">${esc(m.desc)}</p><div class="actions"><a class="primary" href="${url(m)}">${icon('play')}立即播放</a>${favorite(m)}${cards.length>1?btn('hero','换一部'):''}</div></article></section>`:'';
  const recent=newest(records).slice(0,8);
@@ -94,7 +128,7 @@ async function watch(id,label,g,line=0,offlineOnly=false){
  const eps=m.lines[line]||m.lines[0];let i=eps.findIndex(e=>e.label===(label||last?.label));if(i<0)i=0;
  const ep=eps[i],key=id+':'+ep.label,historyItem=records.find(x=>x.key===key),file=cached.find(x=>x.key===key);
  const long=eps.some(e=>e.label.length>5);
- view.innerHTML=heading(offlineOnly?'离线播放':'正在播放',btn('back','‹ 返回'))+`<div class="player"><div><video id="viewer" controls playsinline webkit-playsinline preload="metadata" poster="${esc(safe(m.pic))}"></video><p class="status" id="error"></p><h1>${esc(m.name)}</h1><p class="meta">${meta(m)}　${esc(ep.label)}</p><div class="tools">${favorite(m)}${i+1<eps.length?btn('next','下一集'):''}${file?'<a class="soft on" href="#offline">已缓存</a>':btn('cache','缓存本集')}${m.lines.length>1?m.lines.map((l,j)=>btn('line','线路 '+(j+1),j)).join(''):''}</div>${historyItem?.pos&&!historyItem.done?`<small>上次看到 ${time(historyItem.pos)}　${btn('restart','从头播放')}</small>`:''}${m.desc?`<details class="info"><summary>影片简介</summary><p>${esc(m.actors)}</p><p>${esc(m.desc)}</p></details>`:''}</div><aside><h3>选集 · ${eps.length}</h3><div class="episodes ${long?'long':''}">${eps.map((e,j)=>`<button class="${j===i?'on':''}" data-x="ep" data-v="${j}">${epTitle(e.label)}</button>`).join('')}</div></aside></div>`;
+ view.innerHTML=heading(offlineOnly?'离线播放':'正在播放',btn('back','‹ 返回'))+`<div class="player"><div><video id="viewer" controls playsinline webkit-playsinline preload="metadata" poster="${esc(localPic(m))}"></video><p class="status" id="error"></p><h1>${esc(m.name)}</h1><p class="meta">${meta(m)}　${esc(ep.label)}</p><div class="tools">${favorite(m)}${i+1<eps.length?btn('next','下一集'):''}${file?'<a class="soft on" href="#offline">已缓存</a>':btn('cache','缓存本集')}${m.lines.length>1?m.lines.map((l,j)=>btn('line','线路 '+(j+1),j)).join(''):''}</div>${historyItem?.pos&&!historyItem.done?`<small>上次看到 ${time(historyItem.pos)}　${btn('restart','从头播放')}</small>`:''}${m.desc?`<details class="info"><summary>影片简介</summary><p>${esc(m.actors)}</p><p>${esc(m.desc)}</p></details>`:''}</div><aside><h3>选集 · ${eps.length}</h3><div class="episodes ${long?'long':''}">${eps.map((e,j)=>`<button class="${j===i?'on':''}" data-x="ep" data-v="${j}">${epTitle(e.label)}</button>`).join('')}</div></aside></div>`;
  session={m,ep,eps,i,line,offlineOnly};video=$('#viewer');const v=video;let written=0;
  const fail=()=>{if(video===v)$('#error').textContent=offlineOnly?'离线内容不可用，请重新缓存或尝试在线播放。':'此片源暂时无法在浏览器中播放，请重试或换一部影片。'};
  v.addEventListener('loadedmetadata',()=>{if(video!==v)return;if(historyItem&&!historyItem.done&&historyItem.pos>2&&historyItem.pos<v.duration-3)v.currentTime=historyItem.pos;v.play().catch(()=>{})},{once:true});
@@ -110,24 +144,31 @@ async function watch(id,label,g,line=0,offlineOnly=false){
 }
 function playEpisode(i){const s=session;if(!s?.eps[i])return;stop();watch(s.m.id,s.eps[i].label,++gen,s.line,s.offlineOnly)}
 function rows(a,local=false){return a.map(m=>`<div class="progress"><a href="#${local?'local':'watch'}/${m.id}/${encodeURIComponent(m.label)}">${esc(m.name)}<small>${esc(m.label)} · ${local?(m.bytes/1048576).toFixed(1)+' MB':(m.done?'已看完':time(m.pos)+' / '+time(m.duration))+' · '+new Date(m.at).toLocaleDateString()}</small></a>${btn(local?'remove':'forget','删除',m.key)}</div>`).join('')}
-function route(){stop();const g=++gen;scrollTo(0,0);let [k,value='',v='']=location.hash.slice(1).split('/');k=k||'home';try{value=decodeURIComponent(value);v=decodeURIComponent(v)}catch{k='home'}
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k));
+function route(){stop();clearInterval(rotation);document.body.classList.remove('immersive');const g=++gen;scrollTo(0,0);let [k,value='',v='']=location.hash.slice(1).split('/');k=k||'home';try{value=decodeURIComponent(value);v=decodeURIComponent(v)}catch{k='home'}
+ if(k==='home'||k==='channel'){tab=k==='channel'&&channels.includes(value)?value:'推荐';portraitIndex=0}
+ if(wide.matches)$('#topSearch input').value=k==='search'?value:'';
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+k || k==='channel' && (a.hash==='#channel/'+encodeURIComponent(tab)||a.closest('#dock')&&a.hash==='#home')));
  if(k==='watch'||k==='local'){if(/^\d+$/.test(value))return watch(value,v,g,0,k==='local');k='home'}
  if(k==='search')return search(value.slice(0,60),g);
  if(k==='saved'){view.innerHTML=heading('我的收藏')+grid(saved,'在影片页面点「收藏」，下次来这里找。');return}
  if(k==='history'){view.innerHTML=heading('观看历史',records.length?btn('clear','清空'): '')+(records.length?rows(records):'<div class="empty">还没有观看记录</div>')+'<p class="info">历史按集保存在当前浏览器或主屏幕应用中，点击影片可续播。</p>';return}
  if(k==='offline'){view.innerHTML=heading('离线缓存')+(offline.length?rows(offline,true):'<div class="empty">还没有离线影片</div>')+'<div class="panel"><h3>离线观看</h3><p>在播放器点「缓存本集」，保存完成后可在这里观看。仅支持可直接读取的未加密 HLS 点播。请保持页面在前台。系统清理网站数据时，缓存和记录可能被移除。</p></div>';return}
- if(list.length){drawHome();if(!pg&&navigator.onLine)home(g,true)}else home(g,true);
+ if(list.length){drawHome();if(!pg&&navigator.onLine)home(g,true);else if(tab!=='推荐'&&!list.some(m=>m.kind===tab)&&navigator.onLine)home(g)}else home(g,true);
 }
 function navigate(h){if(location.hash===h)route();else location.hash=h}
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true},true);
-document.addEventListener('submit',e=>{if(e.target.id==='find'){e.preventDefault();const v=e.target.querySelector('input').value.trim();if(v)navigate('#search/'+encodeURIComponent(v))}});
+document.addEventListener('submit',e=>{if(['find','topSearch'].includes(e.target.id)){e.preventDefault();const v=e.target.querySelector('input').value.trim();if(v)navigate('#search/'+encodeURIComponent(v))}});
+document.addEventListener('keydown',e=>{if(wide.matches&&e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.target.matches('input,textarea,select')){e.preventDefault();$('#topSearch input').focus()}});
+window.addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>32),{passive:true});
+wide.addEventListener?.('change',()=>{setupNav();if(!location.hash||/^#(channel|home)/.test(location.hash))route();else if(wide.matches&&$('#find input'))$('#topSearch input').value=$('#find input').value});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const {x,v}=b.dataset;
- if(x==='save'){const i=saved.findIndex(m=>m.id===v);if(i>=0)saved.splice(i,1);else saved.unshift(compact(library.get(v)));if(store('saved',saved)){b.outerHTML=favorite(library.get(v));toast(i>=0?'已取消收藏':'已收藏')}}
+ if(x==='save'){const movie=library.get(v)||artById.get(v);if(!movie)return;const i=saved.findIndex(m=>m.id===v);if(i>=0)saved.splice(i,1);else saved.unshift(compact(movie));if(store('saved',saved)){b.outerHTML=favorite(movie);toast(i>=0?'已取消收藏':'已收藏')}}
+ if(x==='nextSlide'||x==='prevSlide'){advance(x==='nextSlide'?1:-1);startSlides()}
+ if(x==='pauseSlide'){paused=!paused;advance(0);startSlides()}
  if(x==='back'){if(history.length>1&&document.referrer!==location.href&&entered)history.back();else navigate('#home')}
  if(x==='hero'){portraitIndex++;drawHome()}
- if(x==='tab'){tab=v;portraitIndex=0;gen++;if(tab==='推荐'||list.some(m=>m.kind===tab))drawHome();else home(gen)}
- if(x==='retry'){if(location.hash==='#home'||!location.hash)home(++gen,true);else route()}
+ if(x==='tab'){navigate(v==='推荐'?'#home':'#channel/'+encodeURIComponent(v))}
+ if(x==='retry'){if(location.hash==='#home'||location.hash.startsWith('#channel/')||!location.hash)home(++gen,true);else route()}
  if(x==='more')home(++gen);
  if(x==='ep')playEpisode(+v);if(x==='next')playEpisode(session.i+1);if(x==='restart'){video.currentTime=0;video.play().catch(()=>{})}
  if(x==='line'){const s=session;stop();watch(s.m.id,s.ep.label,++gen,+v)}
