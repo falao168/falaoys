@@ -2,7 +2,9 @@ const editions={"phone": {"name": "手机版", "url": "downloads/falao-phone-2.5
 (() => {
   'use strict';
   const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q));
+  editions.pc={name:'电脑版',version:'1.1.0',size:'153.53 MiB',sha:'379f08d3423edb1466e88515bab5691a5e16a1b0503d71e5de55c8e5da7971e4',url:'https://github.com/falao168/falaoys/releases/download/pc-v1.1.0/Falao-Windows-x64.exe',wall:editions.tv.wall,title:'大屏，<br><span>自在开场。</span>',desc:'宽屏搜索、键盘操控、实时播放统计。单个 EXE，双击运行。',device:'Windows 10 / 11 64 位',shots:['pc-home','pc-search','pc-fav'],labels:['宽屏首页','全宽搜索','我的收藏']};
   const steps={
+    pc:[['下载电脑版','选择电脑版，点击下载 EXE，保存到 Windows 电脑。'],['双击运行','支持 Windows 10 / 11 64 位。无需手动解压，首次启动请稍候。'],['键盘操控','Ctrl + F 搜索，空格暂停或继续，左右键快进快退，F 切换播放全屏。']],
     phone:[['下载手机版','在安卓手机浏览器打开本站，选择手机版，点击下载 APK。'],['打开安装包','从浏览器的下载列表中打开安装包，核对应用名为「法老影视手机版」。'],['按提示安装','按系统提示完成安装。更新同一手机版时直接覆盖即可，保留已有记录。']],
     pad:[['下载平板版','在安卓平板上选择平板版。用电脑下载时，请将 APK 传到平板。'],['打开安装包','在文件管理器的下载目录中打开 APK，核对应用名为「法老影视平板版」。'],['横竖屏观看','按提示完成安装。横屏播放时可以通过侧栏选集，竖屏时可上下浏览。']],
     tv:[['下载电视版','在电脑上选择电视版，下载 APK 后将文件复制到 U 盘。'],['连接电视','把 U 盘接入安卓电视、盒子或投影仪，在文件管理器中找到安装包。'],['用遥控器安装','按设备提示安装并打开「法老影视电视版」。播放时按方向下键打开工具栏。']]
@@ -18,8 +20,8 @@ const editions={"phone": {"name": "手机版", "url": "downloads/falao-phone-2.5
     function loadWall(){const small=innerWidth<=650;all('.column').forEach((col,i)=>{if(small&&(i===0||i===5))return;[...col.children].forEach((im,j)=>{if(small&&(j===0||j===5))return;const url=small?im.dataset.src.replace('.webp','-s.webp'):im.dataset.src;if(im.getAttribute('src')!==url)im.src=url;})})}
     loadWall();window.onresize=loadWall;
     $('.content h1').innerHTML=info.title;$('.content p').textContent=info.desc;
-    const dl=$('.dl');dl.href=info.url;dl.lastChild.textContent='下载'+info.name+' APK';
-    $('.foot').innerHTML='<b>v'+info.version+'</b><i></i>'+info.size+'<i></i>Android 8.0 及以上';
+    const dl=$('.dl');dl.href=info.url;dl.lastChild.textContent='下载'+info.name+(key==='pc'?' EXE':' APK');
+    $('.foot').innerHTML='<b>v'+info.version+'</b><i></i>'+info.size+'<i></i>'+(key==='pc'?'Windows 10 / 11 64 位':'Android 8.0 及以上');
     $('#galleryTitle').textContent=info.name+'实览';$('#device').textContent='适用于'+info.device;
     $('.shots').innerHTML=info.shots.map((s,i)=>`<button class="shot" aria-label="放大${info.labels[i]}"><img loading="lazy" src="shots/${s}-s.webp" alt="${info.labels[i]}"><span class="cap">${info.labels[i]}<span aria-hidden="true">⛶</span></span></button>`).join('');
     $('.shots').scrollLeft=0;
@@ -38,7 +40,7 @@ const editions={"phone": {"name": "手机版", "url": "downloads/falao-phone-2.5
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);if(viewer.hasAttribute('open'))close()}else if(viewer.hasAttribute('open')&&['ArrowLeft','ArrowRight'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))});
   let x;viewer.ontouchstart=e=>x=e.touches[0].clientX;viewer.ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>55)show(index+(d<0?1:-1))};
   $('#hashes').innerHTML=Object.values(editions).map(d=>`<p>${d.name} v${d.version} · ${d.size}<br><code>${d.sha}</code></p>`).join('');
-  select(new URLSearchParams(location.search).get('edition')==='tv'?'tv':new URLSearchParams(location.search).get('edition')==='pad'?'pad':'phone');
+  const requested=new URLSearchParams(location.search).get('edition');select(keys.includes(requested)?requested:(/Windows NT/i.test(navigator.userAgent)?'pc':'phone'));
   if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
     $('main').onpointermove=e=>{$('.stage').style.transform=`translate(${(e.clientX/innerWidth-.5)*24}px,${(e.clientY/innerHeight-.5)*12}px)`};
     $('main').onpointerleave=()=>$('.stage').style.transform='';

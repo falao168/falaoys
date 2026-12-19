@@ -555,4 +555,50 @@ setInterval(()=>{if(!document.hidden&&!video)synchronize()},60000);
 
 route();
 })();
-</script></body></html>
+</script><style>
+html:has(#fa-daily[open]){overflow:hidden}
+#fa-daily{position:fixed;inset:0;margin:auto;width:min(1000px,92vw);max-width:none;max-height:92vh;max-height:92dvh;border:1px solid #f0ce934d;border-radius:30px;padding:0;color:#faf6ec;background:#0d1018;overflow:auto;box-sizing:border-box;box-shadow:0 35px 130px #000b,0 0 0 5px #fff1;text-align:left;font-family:inherit}
+#fa-daily:not([open]){display:none}#fa-daily::backdrop{background:#03050bd6;backdrop-filter:blur(10px)}
+#fa-daily .fd-pane{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;min-height:clamp(460px,58vh,580px);padding:54px 6%;background:linear-gradient(90deg,#090e17 1%,#0a0e17f5 30%,#0a1018aa 54%,transparent 85%),linear-gradient(0deg,#090e17c9,transparent 65%),url('wide-star.webp') 65% center/cover no-repeat}
+#fa-daily .fd-logo{display:flex;align-items:center;gap:12px;color:#f6d69e;font-size:18px;font-weight:700;letter-spacing:2px}#fa-daily .fd-logo img{width:38px;height:38px}#fa-daily .fd-logo small{font:600 11px Arial;letter-spacing:3px;border-left:1px solid #ffffff42;padding-left:15px;color:#fff9}
+#fa-daily h2{font-size:clamp(38px,4.1vw,56px);line-height:1.27;letter-spacing:.02em;font-weight:750;margin:45px 0 12px;color:#fff;text-shadow:0 4px 28px #0008}
+#fa-daily .fd-text{font-size:clamp(20px,2.15vw,29px);line-height:1.6;color:#f3dfbb;margin:0 0 36px;font-weight:500}
+#fa-daily .fd-btns{display:flex;align-items:center;gap:28px}#fa-daily .fd-go,#fa-daily button{cursor:pointer;font:inherit;border:none;display:inline-flex;justify-content:center;align-items:center;text-decoration:none;box-sizing:border-box}
+#fa-daily .fd-go{gap:22px;font-size:18px;font-weight:750;background:linear-gradient(110deg,#fff0ca,#e4b46e);padding:0 32px;height:60px;color:#281c0d;border-radius:16px;box-shadow:inset 0 1px #fff9,0 10px 34px #e1b16822;transition:transform .2s}
+#fa-daily .fd-go:hover{transform:translateY(-2px)}#fa-daily .fd-go svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8}
+#fa-daily .fd-pass{background:none;font-size:15px;color:#d8deea;padding:12px 0}#fa-daily .fd-pass:hover{color:white;text-decoration:underline}
+#fa-daily .fd-x{position:absolute;right:22px;top:22px;border:1px solid #fff4;width:40px;height:40px;border-radius:50%;font:300 27px Arial;color:#fff;background:#080e19a8;padding:0}#fa-daily .fd-x:hover{background:#161f30}
+#fa-daily .fd-devices{font-size:13px;color:#cad1de;letter-spacing:1.5px;margin-top:32px}#fa-daily :focus-visible{outline:2px solid white;outline-offset:4px}
+@media(max-width:690px){#fa-daily{border-radius:24px}#fa-daily .fd-pane{min-height:clamp(465px,72vh,650px);padding:25px 6% 28px;background:linear-gradient(0deg,#090e17 2%,#090e17fa 35%,#090e17a6 57%,transparent 82%,#06091199),url('wide-star.webp') 65% top/auto 67% no-repeat,#090e17}#fa-daily .fd-logo{font-size:16px;gap:8px;margin-bottom:auto}#fa-daily .fd-logo img{width:31px;height:31px}#fa-daily .fd-logo small{display:none}#fa-daily .fd-x{top:19px;right:17px;width:35px;height:35px}#fa-daily h2{font-size:clamp(25px,7.5vw,42px);margin:115px 0 8px}#fa-daily .fd-text{font-size:clamp(15px,4.45vw,23px);margin-bottom:24px}#fa-daily .fd-btns{width:100%;flex-direction:column;gap:6px}#fa-daily .fd-go{width:100%;height:54px}#fa-daily .fd-devices{margin-top:6px;align-self:center;font-size:12px;letter-spacing:.5px}}
+@media(max-height:510px){#fa-daily .fd-pane{min-height:0;padding-block:20px}#fa-daily h2{margin-top:16px;font-size:30px}#fa-daily .fd-text{margin-bottom:15px}#fa-daily .fd-devices{margin-top:13px}#fa-daily .fd-go{height:46px}}
+@media(prefers-reduced-motion:no-preference){#fa-daily[open]{animation:fd-in .32s ease-out}@keyframes fd-in{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}}
+</style>
+<dialog id="fa-daily" aria-labelledby="fd-title" aria-describedby="fd-desc">
+ <div class="fd-pane">
+  <div class="fd-logo"><img alt="" src="assets/logo.svg">法老影视 <small>FALAO CINEMA</small></div>
+  <h2 id="fd-title">网页端搜索受限，</h2><p id="fd-desc" class="fd-text">如需更好观看体验请下载应用</p>
+  <div class="fd-btns"><a class="fd-go" href="download.html" autofocus>下载应用<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><button class="fd-pass" type="button">继续网页版</button></div>
+  <div class="fd-devices">手机版　·　平板版　·　电视版　·　电脑版</div>
+  <button class="fd-x" type="button" aria-label="关闭提示">×</button>
+ </div>
+</dialog>
+<script>
+(()=>{
+ const d=document.getElementById('fa-daily'),key='falaoys:search-notice:v1';
+ if(!d.showModal)return;
+ const date=()=>{const t=new Date();return [t.getFullYear(),t.getMonth()+1,t.getDate()].join('-')};
+ function show(){
+  if(document.hidden||d.open)return;
+  const today=date();let store;
+  for(const k of ['localStorage','sessionStorage'])try{const s=window[k];if(s.getItem(key)===today)return;s.setItem(key,today);store=s;break}catch{}
+  if(!store)return;
+  try{d.showModal()}catch{store.removeItem(key)}
+ }
+ function start(){if(document.hidden){document.addEventListener('visibilitychange',start,{once:true});return}if(navigator.locks)navigator.locks.request(key,show).catch(show);else show()}
+ d.querySelectorAll('button,a').forEach(b=>b.addEventListener('click',()=>d.close()));
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ d.addEventListener('keydown',e=>e.stopPropagation());
+ addEventListener('pageshow',e=>{if(e.persisted&&d.open)d.close();start()});
+})();
+</script>
+</body></html>
