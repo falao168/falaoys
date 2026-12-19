@@ -1,0 +1,1 @@
+window.SEARCH_SERVICE='';
