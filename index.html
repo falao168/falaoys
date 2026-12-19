@@ -71,14 +71,14 @@ function convert(r,n=14){
  const m={id,name,director:text(r.vod_director),pic:safe(r.vod_pic),year:text(r.vod_year),area:text(r.vod_area),kind,note:text(r.vod_remarks).replace(/^连载中\s*连载到/,'更新至'),desc:text(r.vod_content).slice(0,500),actors:text(r.vod_actor).slice(0,160),lines};
  if(lines.length)videos.set(id,m);library.set(id,m);return m;
 }
-const gateway='';
+const gateway='https://green-scene-571d.openai-apple-icloud.workers.dev';
 let runningSearch;
 const originId=id=>String(id).includes('-')?Number(id.split('-')[0]):14;
 const endpoint=n=>n===3?jy:providers[n-1][1].replace(/^http:/,'https:');
 async function cms(n,args,signal){
  const url=new URL(endpoint(n));url.search=new URLSearchParams({ac:'detail',...args});
  async function load(u,ms){const data=parseJSON(await bounded(u.href,signal,ms,3200000));if(!Array.isArray(data?.list))throw Error('格式异常');return data.list.filter(r=>r&&typeof r==='object')}
- if(gateway&&n!==14){const u=new URL(gateway);u.search=new URLSearchParams({n,...args});try{return await load(u,6500)}catch(e){if(signal.aborted)throw e}}
+ if(gateway&&n!==14){const u=new URL(gateway);u.search=new URLSearchParams({n,...args});try{return await load(u,10500)}catch(e){if(signal.aborted)throw e}}
  return load(url,7500);
 }
 async function request(params,n=14,signal=new AbortController().signal){
@@ -156,12 +156,12 @@ async function search(q,g){
  terms.splice(0,terms.length,...Array.from(new Set([q,...terms])).slice(0,12));store('terms',terms);
  const local=[...library.values()].filter(m=>m.name.toLowerCase().includes(q.toLowerCase()));found.innerHTML=local.length?grid(local):'<div class="loading"></div>';
  const ctrl=runningSearch=new AbortController(),rows=[];let done=0,ok=0;
- const jobs=providers.map((_,i)=>i+1).sort((a,b)=>(b===14)-(a===14));
+ const jobs=providers.map((_,i)=>i+1).sort((a,b)=>([3,10,16,14].includes(b)?1:0)-([3,10,16,14].includes(a)?1:0));
  function render(){
  const items=newest([...rows,...local]);const status=`${done===jobs.length?'检索完成':'正在搜索'} ${done}/${jobs.length} · ${ok} 个接口响应`;
  found.innerHTML=`<p>${status}</p>`+(items.length?grid(items.map(m=>({...m,note:[providers[originId(m.id)-1][0],m.note].filter(Boolean).join(' · ')}))):done<jobs.length?'<div class="loading"></div>':blank(ok===jobs.length?'没有找到相关影片':'部分接口未返回，建议稍后重试'));
  }
- render();await pool(jobs,6,async n=>{if(ctrl.signal.aborted)return;try{const batch=await request({wd:q},n,ctrl.signal);if(g!==gen)return;rows.push(...batch);ok++}catch{}finally{done++;if(g===gen)render()}});
+ render();await pool(jobs,6,async n=>{if(ctrl.signal.aborted)return;try{const batch=(await request({wd:q},n,ctrl.signal)).filter(m=>normalized(m.name).includes(normalized(q))||normalized(m.actors).includes(normalized(q)));if(g!==gen)return;rows.push(...batch);ok++}catch{}finally{done++;if(g===gen)render()}});
 }
 function record(done=false){
  if(!session||!video||!Number.isFinite(video.currentTime)||(!done&&video.currentTime<1))return;
@@ -246,7 +246,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b
  if(x==='cache')cacheEpisode({...session});if(x==='remove')removeOffline(v);
 });
 let entered=false;window.addEventListener('hashchange',()=>{entered=true;route()});window.addEventListener('pagehide',()=>record(video?.ended));document.addEventListener('visibilitychange',()=>{if(document.hidden)record(video?.ended)});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=r5',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(async()=>{
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js?v=r6',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(async()=>{
  const c=await caches.open(cacheName),known=new Set(offline.map(x=>x.token));
  for(const k of await c.keys()){
   const id=k.url.slice(new URL('local-video/',root).href.length).split('/')[0];
@@ -304,7 +304,7 @@ function sameFilm(m,r){
  const k=String(r.type_name||'');if(/解说|预告|花絮|伦理|写真|体育|短剧/.test(k))return false;
  const type=classify(k);
  if(m.kind!==type)return false;
- const cast=x=>String(x||'').split(/[,，、/|]/).map(normalized).filter(x=>x.length>=2&&!/未知|不详/.test(x));
+ const cast=x=>String(x||'').split(/[,，、/|]|(?<=[\u3400-\u9fff])\s+(?=[\u3400-\u9fff])/).map(normalized).filter(x=>x.length>=2&&!/未知|不详/.test(x));
  const a=cast(m.actors),b=cast(r.vod_actor);return !a.length||!b.length||a.some(n=>b.includes(n))||!!(m.director&&r.vod_director&&normalized(m.director)===normalized(r.vod_director));
 }
 function extractLines(r){return String(r.vod_play_url||'').split('$$$').map(line=>line.split('#').map(e=>{const i=e.indexOf('$'),url=safe(e.slice(i+1));return {label:i>0?text(e.slice(0,i)):'正片',url}}).filter(e=>mediaPath(e.url))).filter(a=>a.length)}
@@ -367,7 +367,7 @@ function routePanel(s){
  const rank=r=>r.score*(r.id===3?1.05:1);
  const best=(skip=false)=>routes.filter(x=>good(x)&&(!skip||x!==current)).sort((x,y)=>rank(y)-rank(x))[0];
  function paint(){if(!active())return;$('#nowLine').textContent=`线路 ${current.id} · ${current.name}`;
-  $('#lineBox summary').textContent=`线路版 R5 · 全部 ${routes.length} 条 · ${routes.filter(x=>x.url&&!x.bad).length} 条候选`;
+  $('#lineBox summary').textContent=`线路版 R6 · 全部 ${routes.length} 条 · ${routes.filter(x=>x.url&&!x.bad).length} 条候选`;
   const winner=best();const weight=r=>r===current?-10:r===winner?-9:r.url&&!r.bad?-6:r.id===3?-3:0;lineList.innerHTML=[...routes].sort((a,b)=>weight(a)-weight(b)).map(r=>`<button data-line="${r.id}" class="${r===current?'selected':''}" ${!r.url?'disabled':''}><span>${r.id} · ${esc(r.name)}${r===current?' · 当前':r===winner?' · 推荐':''}</span><small>${esc(r.state)}${r.speed?' · '+rate(r.speed):''}</small></button>`).join('');
  }
  function vitals(){if(!active())return;const buf=bufferOf(v);$('#vitals').textContent=`${realSpeed?'分片 '+rate(realSpeed):current.speed?'实测 '+rate(current.speed):''}  缓冲 ${Math.floor(buf)} 秒`;}
@@ -410,8 +410,8 @@ function routePanel(s){
   const ctrl=controller=new AbortController(),signal=ctrl.signal,epoch=++scanID,valid=()=>active()&&!signal.aborted&&epoch===scanID;
   scan.disabled=manual;scan.textContent=manual?'检测中':'检测全部';if(manual){$('#lineBox').open=true;watched.clear();tries=0}
   manualRun=manual;expanded=expanded||manual||full;
-  const priority=r=>r===current?-5:r.pinned?-4:r.id===3?-3:r.url?-1:r.id;
-  const queue=routes.filter(r=>manual||full||r.url||[1,2,3,8,16].includes(r.id)).sort((x,y)=>priority(x)-priority(y));
+  const priority=r=>r===current?-5:r.pinned?-4:r.id===3?-3:[10,16].includes(r.id)?-2:r.url?-1:r.id;
+  const queue=routes.filter(r=>manual||full||r.url||[3,10,16,1,2,8].includes(r.id)).sort((x,y)=>priority(x)-priority(y));
   const allowed=sitesFor(signal);let tested=0;
   const deadline=setTimeout(()=>{if(valid()){ctrl.abort();controller=null;scan.disabled=false;scan.textContent='检测全部';for(const r of routes)if(['匹配本集','分片测速'].includes(r.state))r.state='检测超时';paint()}},manual?65000:full?13000:8500);
   const check=async r=>{
